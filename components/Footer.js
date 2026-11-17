@@ -90,7 +90,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-8 border-t border-slate-800/80 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>© {new Date().getFullYear()} StartupHub Inc. Built for educational and demo use.</p>
+          <p>© 2026 StartupHub Inc. Built for educational and demo use.</p>
           <div className="flex items-center gap-4">
             <span className="text-slate-500">MVP v1.0.0</span>
             <span>•</span>

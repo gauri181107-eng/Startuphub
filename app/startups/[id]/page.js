@@ -1,10 +1,23 @@
 "use client";
 
+import { Suspense } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { useApp } from "@/context/AppContext";
 
 export default function StartupDetailPage() {
+  return (
+    <Suspense fallback={<StartupDetailLoading />}>
+      <StartupDetailContent />
+    </Suspense>
+  );
+}
+
+function StartupDetailLoading() {
+  return <div className="mx-auto min-h-[75vh] max-w-5xl px-4 py-10 sm:px-6 lg:px-8" />;
+}
+
+function StartupDetailContent() {
   const params = useParams();
   const { startups, toggleFavorite, isFavorite } = useApp();
 
