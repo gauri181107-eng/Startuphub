@@ -1,4 +1,5 @@
 import "./globals.css";
+import { Suspense } from "react";
 import { AppProvider } from "@/context/AppContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -14,7 +15,9 @@ export default function RootLayout({ children }) {
       <body className="flex min-h-screen flex-col bg-[#090d16] text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
         {/* Global state wrapping navigation and page routes */}
         <AppProvider>
-          <Navbar />
+          <Suspense fallback={null}>
+            <Navbar />
+          </Suspense>
           <main className="flex-1">{children}</main>
           <Footer />
         </AppProvider>
